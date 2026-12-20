@@ -1,11 +1,10 @@
 /* Old service worker retirer.
  *
- * Before the move to glaxyias.github.io/UBG/, the site's service worker was
- * registered at the root address /ad-sw.js with scope "/". Returning players
- * still have that worker. When their browser checks for an update it now gets
- * this file, which removes itself, so the old root worker cannot keep
- * controlling the new root pages or the other game sites on this address.
- * The new site's worker lives at /UBG/ad-sw.js with scope "/UBG/". */
+ * Returning players may still have the old /UBG/ service worker registered at
+ * /UBG/ad-sw.js with scope "/UBG/". When their browser checks for an update it
+ * gets this file, which removes itself, so the old worker cannot keep
+ * controlling these old pages. The new site's worker lives at
+ * https://glaeesas.github.io/ad-sw.js with scope "/". */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) {
   event.waitUntil(self.registration.unregister());
