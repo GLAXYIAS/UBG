@@ -3,7 +3,8 @@
 # The readable site source lives in glaeesas/UBG. This workflow builds the same
 # copy that glaeesas.github.io/UBG serves (glyph-remapped font + packed page
 # text) and publishes it as this repository's GitHub Pages site, so the site is
-# back on glaxyias.github.io.
+# back on glaxyias.github.io. It runs by hand, on pushes here, and once a day so
+# changes from glaeesas/UBG show up here too.
 name: Deploy static content to Pages
 
 on:
@@ -12,6 +13,8 @@ on:
     paths-ignore:
       - '.github/**'
       - 'README.md'
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
 
 permissions:
