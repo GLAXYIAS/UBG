@@ -1,8 +1,8 @@
 # UBG
 
-The Null X site is served here again: https://glaxyias.github.io/UBG/
+The Null X site now lives at https://glaxyias.github.io/ (no /UBG at the end).
 
-This repository holds the Pages workflow and this note. The readable site
-source lives in glaeesas/UBG. On every deploy the workflow checks out that
-source, stamps version.json, applies the ScSans glyph font to body text,
-scrambles the page text, and publishes the built site here.
+The readable site source lives in glaeesas/UBG. The root site
+(GLAXYIAS/glaxyias.github.io) builds and publishes that source once a day.
+This repository keeps only the small pointer page in _site/, so old
+glaxyias.github.io/UBG links open the site on the new link.
