@@ -1,20 +1,13 @@
-# Deploy the Null X site to https://glaxyias.github.io/UBG/
-#
-# The readable site source lives in glaeesas/UBG. This workflow builds the same
-# copy that glaeesas.github.io/UBG serves (glyph-remapped font + packed page
-# text) and publishes it as this repository's GitHub Pages site, so the site is
-# back on glaxyias.github.io. It runs by hand, on pushes here, and once a day so
-# changes from glaeesas/UBG show up here too.
-name: Deploy static content to Pages
+# The Null X site now lives at https://glaxyias.github.io/ (no /UBG at the end).
+# This repository only keeps the small pointer page in _site/, so old
+# glaxyias.github.io/UBG links open the site on the new link.
+name: Deploy the old-link page to Pages
 
 on:
   push:
     branches: ["main"]
-    paths-ignore:
-      - '.github/**'
-      - 'README.md'
-  schedule:
-    - cron: '23 4 * * *'
+    paths:
+      - '_site/**'
   workflow_dispatch:
 
 permissions:
@@ -33,32 +26,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout site source
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          repository: glaeesas/UBG
-          ref: main
-          path: site
-
-      - name: Stamp version.json for this deployment
-        run: |
-          printf '{"version": %s}\n' "$(date +%s%3N)" > site/version.json
-          cat site/version.json
-
-      - name: Set up font tools
-        run: |
-          python3 -m venv "$RUNNER_TEMP/nxvenv"
-          "$RUNNER_TEMP/nxvenv/bin/pip" install --quiet --disable-pip-version-check 'fonttools==4.69.1' 'brotli==1.2.1'
-
-      - name: Obfuscate body text with the ScSans font
-        run: |
-          "$RUNNER_TEMP/nxvenv/bin/python" site/tools/obfuscate.py --map "$RUNNER_TEMP/sc-map.json"
-
-      - name: Scramble page text for the deployed copy
-        run: python3 site/scripts/scramble-page-text.py
-
-      - name: Check the scrambled pages
-        run: python3 site/scripts/scramble-page-text.py --verify
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -66,7 +35,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'site'
+          path: '_site'
 
       - name: Wait for the uploaded artifact to settle
         run: sleep 20
