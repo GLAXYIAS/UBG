@@ -19,7 +19,11 @@
           }).catch(function () {});
         }
       } catch (e) {}
-      setTimeout(function () { location.replace('https://glaxyias.github.io/'); }, 900);
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.getElementById('go');
+        if (b) b.href = 'https://glaxyias.github.io/' + location.search + location.hash;
+      });
+      setTimeout(function () { location.replace('https://glaxyias.github.io/' + location.search + location.hash); }, 900);
     })();
   </script>
   <style>
@@ -54,7 +58,7 @@
   <main>
     <h1>The site moved to glaxyias.github.io</h1>
     <p>This old link is gone. Opening the new link now: <strong>glaxyias.github.io</strong></p>
-    <a class="button" href="https://glaxyias.github.io/">Open glaxyias.github.io</a>
+    <a class="button" id="go" href="https://glaxyias.github.io/">Open glaxyias.github.io</a>
   </main>
 </body>
 </html>
